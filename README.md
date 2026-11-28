@@ -4,6 +4,10 @@ A Spring Boot demo backend that shows how a UPI-style payment could travel **thr
 
 The sender's phone has no connectivity. It encrypts a payment instruction, hands it to nearby phones, and those phones gossip it onward. As soon as a phone with 4G (a *bridge node*) holds the packet, it uploads it to the backend, which decrypts, de-duplicates and settles it. The mesh is simulated in-process, so the whole demo runs with zero setup.
 
+**🔗 Live demo: https://upi-offline-mesh-236z.onrender.com/**
+
+> Hosted on Render's free tier, so the first request after a period of inactivity may take up to a minute while the service wakes up. Data is in-memory and resets whenever the service restarts.
+
 ---
 
 ## How it works
@@ -47,6 +51,10 @@ Wire format of the ciphertext (Base64): `[256 B RSA-encrypted AES key][12 B GCM 
 - Docker multi-stage build, GitHub Actions CI
 
 ## Getting started
+
+### Try it online
+
+Open the [live demo](https://upi-offline-mesh-236z.onrender.com/) and follow the steps in [Try the demo](#try-the-demo). You can also call the API directly, e.g. `curl https://upi-offline-mesh-236z.onrender.com/api/accounts`.
 
 ### Prerequisites
 - JDK 17+ (Maven is not required; the wrapper is included)
